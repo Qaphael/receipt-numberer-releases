@@ -68,7 +68,7 @@ certutil -hashfile ReceiptNumberer-Setup-1.0.2.exe SHA256
 
 ## How numbering works
 
-The **Template** tab has a **Numbering mode** toggle. Both modes advance the counter by exactly the numbers the run consumes.
+The **Template** tab has a **Numbering mode** toggle with four choices. All four advance the counter by exactly the numbers the run consumes.
 
 ### Book stack (default — for perforated books)
 
@@ -105,6 +105,30 @@ Next start: 101
 ```
 
 Slots are numbered in creation order, and disabled slots drop out of the sequence. Book number and tear direction are not used in consecutive mode.
+
+### Shuffle
+
+Keeps the **same numbers this run would normally get** (so the counter, the conflict checks and reprints behave exactly as in Book stack), but mixes the order, so the sheets do not come out sequential.
+
+```
+2 books, Book size = 3, Start = 100
+
+Sheet 1:  102   103
+Sheet 2:  101   105
+Sheet 3:  104   100
+
+Next start: 106
+```
+
+Every number in `100 … 105` is used exactly once, and both slots of a book still print the **same number** on a sheet (a body and its stub always match). The mix comes from a fixed pseudo-random deal, so regenerating or reprinting a run shows exactly the same numbers. Tear direction is not used in this mode.
+
+### Random range
+
+Draws each run's numbers at random from a **range you type in** (First number / Last number), instead of from the counter. A number that has already been printed — by this template or anything else sharing its number series — is **never drawn again**.
+
+The counter still moves on for the audit trail, but it does not decide the printed numbers. When the range has fewer unused numbers left than a run needs, the run is refused with a plain message telling you how many are left; widen the range or print fewer leaves.
+
+"Random range" is useful when a customer hands you a block of serial numbers (say 5000–5999) and wants them used in an unpredictable order, with no repeats ever.
 
 ---
 
@@ -220,7 +244,7 @@ It survives uninstall/upgrade, and the counter can be edited manually.
 | Problem | Solution |
 |---------|----------|
 | App won't start / "did not start within 15 seconds" | Check `%APPDATA%\ReceiptNumberer\logs\app.log` for details. Ensure WebView2 runtime is installed. |
-| Numbers look wrong on the printed sheet | Use the **Sheet scrubber** in Print Run to verify every sheet before printing. Check the numbering mode (Book stack vs Consecutive). |
+| Numbers look wrong on the printed sheet | Use the **Sheet scrubber** in Print Run to verify every sheet before printing. Check the numbering mode (Book stack, Consecutive, Shuffle or Random range). |
 | Printer not listed / print fails | The app uses SumatraPDF for exact-size printing. If missing, it falls back to the Windows print dialog (scaling may not be exact). Install SumatraPDF or check printer name in Settings. |
 | "Another instance is already running" | Only one copy of the app can run at a time. Check the system tray or Task Manager. |
 | PDF upload fails | Must be a valid PDF, ≤ 25 MB, at least 1 page. Only page 1 is used. |
