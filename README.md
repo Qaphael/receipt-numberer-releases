@@ -258,7 +258,7 @@ It survives uninstall/upgrade, and the counter can be edited manually.
 A: The packaged app is Windows-only (WebView2, PyInstaller, Inno Setup). The source code can run the backend + frontend in a browser on any platform for development.
 
 **Q: Can I use my own fonts?**  
-A: The app bundles a set of licensed fonts. Select one in the Template tab → Typography. System fonts are not used, so every machine prints identically.
+A: Yes. The Template tab → Typography lists both the fonts bundled with the app and the fonts installed on this machine. System fonts are enumerated read-only from Windows, so you can pick any installed font and every machine prints identically as long as the font is available there. Bundled fonts always work on every machine.
 
 **Q: How do I back up my data?**  
 A: Copy the entire `%APPDATA%\ReceiptNumberer\` folder. The database and PDFs are all there.
