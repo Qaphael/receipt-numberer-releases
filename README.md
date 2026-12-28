@@ -1,298 +1,180 @@
 # Receipt Numberer
 
-<div align="center">
+**Numbered receipt books without a numbering machine — designed for computer centres.**
 
-![Receipt Numberer](assets/icon.svg)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/Qaphael/receipt-numberer-releases/releases/latest)
+[![Licence](https://img.shields.io/badge/licence-proprietary-lightgrey)](#licence)
+[![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)](#system-requirements)
 
-**Windows desktop app for numbering receipts in Ugandan computer centres**
+---
 
-[![Version](https://img.shields.io/badge/version-1.0.2-blue)](version.txt)
-[![License](https://img.shields.io/badge/license-MIT-green)](#license)
-[![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)](#installation)
+## Download
 
-</div>
+**[⬇ Download Receipt Numberer 1.1.0 for Windows](https://github.com/Qaphael/receipt-numberer-releases/releases/latest)**
+
+| File | What it is |
+|---|---|
+| `ReceiptNumberer-Setup-1.1.0.exe` | **Installer (recommended).** Installs just for your Windows account — no administrator password needed — and can update itself the same way. |
+| `ReceiptNumberer-1.1.0-portable.zip` | Portable copy. Unzip anywhere and run `ReceiptNumberer.exe`. No installation needed. |
+
+Install the **Setup** file, then launch **Receipt Numberer** from the Start Menu (or your desktop, if you ticked that option).
+
+### Check a download
+
+Every release publishes `SHA256SUMS.txt`. To check a downloaded installer:
+
+```cmd
+certutil -hashfile ReceiptNumberer-Setup-1.1.0.exe SHA256
+```
+
+Compare the result with the line for that file in `SHA256SUMS.txt` on the [releases page](https://github.com/Qaphael/receipt-numberer-releases/releases).
 
 ---
 
 ## What it does
 
-In Ugandan computer centres, receipts are traditionally numbered with manual numbering machines. **Receipt Numberer** replaces that workflow — completely offline, with no internet required:
+1. **Design** — make your receipt layout in any tool (Word, Excel, Canva…) and export it as a one-page PDF.
+2. **Place** — open the PDF in Receipt Numberer and click where each serial number belongs.
+3. **Print** — enter the start number and book size; the app stamps the numbers onto every sheet and prints them at exact size.
+4. **Bind** — cut the sheets and bind them into perforated receipt books.
 
-1. **Design** — Create your receipt layout in any tool (Word, Excel, Canva, etc.) and export it as a single-page PDF.
-2. **Place** — Open the PDF in the app and click where each serial number should appear.
-3. **Print** — Enter the start number and book size, then print N numbered sheets.
-4. **Bind** — Cut the sheets and bind them into perforated receipt books.
-
-The numbers are stamped directly onto the PDF, so what you see on screen is exactly what prints.
-
----
-
-## Screenshots
-
-| Design view — place slots on your PDF | Print run — scrub through sheets to verify numbers |
-|:---:|:---:|
-| ![Design](docs/screenshots/design.png) | ![Print run](docs/screenshots/print-run.png) |
-
-| History — review past runs | Settings — theme & updates |
-|:---:|:---:|
-| ![History](docs/screenshots/history.png) | ![Settings](docs/screenshots/settings.png) |
-
----
-
-## Installation
-
-### Windows (recommended)
-
-Download `ReceiptNumberer-Setup-1.0.2.exe` from the [Releases](https://github.com/Qaphael/receipt-numberer/releases) page, run it, and launch **Receipt Numberer** from the Start Menu or desktop.
-
-App data is stored in `%APPDATA%\ReceiptNumberer\` and survives uninstall/upgrade.
-
-### Portable
-
-Download `ReceiptNumberer-1.0.2-portable.zip` from the same page, extract it anywhere, and run `ReceiptNumberer.exe` inside the extracted folder. No installation required.
-
-### Automatic updates
-
-The app checks the releases page once at launch (behind a 6-hour cooldown). When a newer version is published, it downloads and installs it by itself — the running app closes and the new one opens.
-
-An update **never interrupts work**: it waits while the editor holds unsaved changes or a render/print job is running, and applies on the next free moment (or the next launch).
-
-You can turn updates off, or check for them by hand, in **Settings → Updates**. The app reads the public releases page anonymously (no token ships in the app), and you can switch to strict offline mode with `RN_AUTO_UPDATE=0`.
-
-Every release also ships `SHA256SUMS.txt` so you can verify a downloaded file by hand:
-```cmd
-certutil -hashfile ReceiptNumberer-Setup-1.0.2.exe SHA256
-```
+The numbers are stamped directly onto the PDF, so what you see on screen is exactly what prints. Everything works offline on your own computer.
 
 ---
 
 ## How numbering works
 
-The **Template** tab has a **Numbering mode** toggle with four choices. All four advance the counter by exactly the numbers the run consumes.
+The **Numbering mode** toggle in the Template tab has four choices. All of them advance the counter by exactly the numbers a run uses.
 
 ### Book stack (default — for perforated books)
 
-Numbers flow down each book, then across. Slots that share a *book index* form one book (a body and its tear-off stub, for example) and print the **same number** on a sheet.
+Numbers flow down each book, then across. Slots sharing a *book number* form one book (a body and its tear-off stub, for example) and print the **same number** on a sheet. Disabled slots use no numbers.
 
 ```
 4 slots (each its own book), Book size = 50, Start = 1201
 
 Sheet 1:   1201   1251   1301   1351
-Sheet 2:   1202   1252   1302   1352
-...
+…
 Sheet 50:  1250   1300   1350   1400
 
 Next start: 1401
 ```
 
-**Body + stub example** — two slots sharing book index 0 count as one book, so a B=50 run consumes 50 numbers and prints the same number in both positions.
-
-Disabled slots consume no numbers; a book whose slots are all disabled consumes nothing, and the remaining active books renumber contiguously.
-
 ### Consecutive
 
-Numbers run across the slots of each sheet, so every sheet gets the next sequence. Use this when each sheet is a set of separate receipts (e.g. two receipts per page, numbered 1/2, then 3/4).
-
-```
-2 slots, Book size = 50, Start = 1
-
-Sheet 1:   1   2
-Sheet 2:   3   4
-...
-Sheet 50:  99  100
-
-Next start: 101
-```
-
-Slots are numbered in creation order, and disabled slots drop out of the sequence. Book number and tear direction are not used in consecutive mode.
+Numbers run across the slots of each sheet (1, 2, then 3, 4…). Use this when each sheet carries several separate receipts. Book number and tear direction are not used in this mode.
 
 ### Shuffle
 
-Keeps the **same numbers this run would normally get** (so the counter, the conflict checks and reprints behave exactly as in Book stack), but mixes the order, so the sheets do not come out sequential.
-
-```
-2 books, Book size = 3, Start = 100
-
-Sheet 1:  102   103
-Sheet 2:  101   105
-Sheet 3:  104   100
-
-Next start: 106
-```
-
-Every number in `100 … 105` is used exactly once, and both slots of a book still print the **same number** on a sheet (a body and its stub always match). The mix comes from a fixed pseudo-random deal, so regenerating or reprinting a run shows exactly the same numbers. Tear direction is not used in this mode.
+Uses the same block of numbers as Book stack (the counter behaves the same), but deals them out in a mixed order, so the sheets do not come out sequential. Regenerating or reprinting a run always shows the same numbers.
 
 ### Random range
 
-Draws each run's numbers at random from a **range you type in** (First number / Last number), instead of from the counter. A number that has already been printed — by this template or anything else sharing its number series — is **never drawn again**.
-
-The counter still moves on for the audit trail, but it does not decide the printed numbers. When the range has fewer unused numbers left than a run needs, the run is refused with a plain message telling you how many are left; widen the range or print fewer leaves.
-
-"Random range" is useful when a customer hands you a block of serial numbers (say 5000–5999) and wants them used in an unpredictable order, with no repeats ever.
+Draws each run's numbers at random from a range you type in (First number / Last number). A number that has already been printed on the same series is **never drawn again**; if the range runs out, the run is refused with a plain message.
 
 ---
 
 ## Using the app
 
-The app has four views, switched from the header:
-
 ### Step 1 · Design
 
 - **Load** your receipt PDF with the drop zone or file picker.
 - **Place slots** — click to add one number per click (Shift-click keeps placing; press **N** twice to lock Add on).
-- **Move** slots by dragging (one undo entry per gesture); nudge with arrow keys.
-- **Rulers and guides** in millimetres — drag a guide off a ruler, double-click to type an exact value, drag it back or press **Delete** to remove it.
-- **Snapping** to guides, page edges, centre, margins, other slots and the grid; **Alt/Ctrl** bypasses snapping for one drag.
-- **Multi-select** with Shift/Ctrl-click, rubber-band, or **Ctrl+A**; move, nudge, rotate, align, distribute, delete or duplicate the whole selection.
-- **Inspector** (right panel) sets X/Y in mm or pt, rotation (0/90/180/270°), alignment, direction, book number, label and enabled state. Mixed values show "−" and edits apply to the whole selection as one undo step.
-- **Grid repeat** generates rows/columns from one slot with exact spacing, previewed as ghosts and undoable in one step.
-- **Live validation** flags out-of-bounds, overlapping numbers and zero-pad overflow before you print.
+- **Move** slots by dragging; nudge with the arrow keys. Rulers, guides in millimetres and snapping help you line numbers up exactly.
+- **Inspector** (right panel) sets position in mm or pt, rotation, alignment, direction, book number and font.
+- Live warnings flag numbers that fall off the page or overlap before you print.
 
 ### Step 2 · Print run
 
-- **Sheet scrubber** — step through first / prev / slider / next / last ("Sheet N of B") and watch the numbers change on the sheet, so what you check is what prints.
-- Pick the **template** and **number series**, set the **start number** (prefilled from the counter) and **book size**.
-- A **live summary** shows the full run ("8 books × 50 leaves = 400 numbers, 1201–1600, next start 1601") plus per-book (or per-slot) ranges.
-- **Enable/disable slots** per run for partial runs.
-- **Test sheet** prints the numbers on sheet 1 without reserving anything.
-- **Generate PDF** or **Print** (exact-size via SumatraPDF when present, otherwise the Windows print dialog).
-- **Run lifecycle**: reserve → generate → print → confirm. Cancel a run — numbers go back if nothing was printed, otherwise they are marked spoiled. The **Current Run** panel offers confirm / cancel / reprint.
+- Step through sheets with the **sheet scrubber** and check every number before printing.
+- Set the **start number** and **book size**; the summary shows the whole run ("8 books × 50 leaves = 400 numbers, next start 1601").
+- **Test sheet** prints sheet 1 without using any numbers. **Generate PDF** saves the numbered sheets; **Reserve & print** does both.
+- Numbers are reserved before anything prints, so an interrupted run can never hand the same number out twice.
 
 ### Step 3 · History
 
-- **Needs review** banner for runs still waiting on a decision, plus a per-series summary of the next free number.
-- Filter by template, date range and search; sortable columns; pagination; CSV export.
-- **Gap/overlap detection** across runs.
+- Every run is listed with its number ranges and status, with filters, search and CSV export.
+- A **Needs review** banner shows runs left waiting after a power cut or crash, so you can confirm or void them. Numbers are never reused.
+- Several receipt designs can share one **number series**, keeping one continuous sequence.
 
-### Counter management
-
-Numbers live in a **number series**, and several templates can share one series so one continuous sequence spans several receipt designs. A reserve-then-generate lifecycle means an interrupted run never hands the same number out twice.
-
-Manual counter correction is available with a confirmation dialog and audit trail. Archive a template (kept, restorable) or delete it permanently (export its history to CSV first).
-
----
-
-## Keyboard shortcuts
-
-### Global (always active)
+### Keyboard shortcuts
 
 | Shortcut | Action |
-|----------|--------|
-| `Ctrl+Z` | Undo |
-| `Ctrl+Y` / `Ctrl+Shift+Z` | Redo |
-| `Ctrl+S` | Save template |
-| `Ctrl+P` | Go to Print Run view |
-| `Ctrl+0` | Fit page to window |
-| `Ctrl+1` | Zoom to 100% |
-
-### Design view only
-
-| Shortcut | Action |
-|----------|--------|
-| `V` | Select tool |
-| `N` | Add slot (double-tap to lock) |
-| `H` | Hand tool (pan) |
-| `Space` (hold) | Pan (drag) |
-| `+` / `-` | Zoom in / out |
-| `F` | Fit page |
-| `Shift+2` | Zoom to selection |
-| `R` | Rotate selected slot(s) |
-| `D` | Duplicate selected slot(s) |
-| `Delete` | Delete selected slot(s) / guide |
-| `Ctrl+A` | Select all slots |
-| Arrow keys | Nudge selection (Shift = 10×) |
-
-> **Note:** Shortcuts are disabled while a dialog is open. `Space` only pans when the canvas has focus (click the page first).
-
----
-
-## Look & feel
-
-- **Light / dark / system themes**, switched from the header; applied before first paint so nothing flashes, and remembered across restarts.
-- **Accessible by default**: one focus ring everywhere, ≥4.5:1 text contrast in both themes, and support for `prefers-reduced-motion` and `prefers-contrast`.
-- The PDF page stays paper-white in both themes, and the printed number keeps its stamp red so the on-screen marker matches the ink.
-
----
-
-## Where your data lives
-
-Everything the app writes lives under `%APPDATA%\ReceiptNumberer\`:
-
-| Folder / file | Purpose |
 |---|---|
-| `receipt_numberer.db` | Templates, number series, run history |
-| `pdfs\` | Uploaded template PDFs |
-| `outputs\` | Generated numbered PDFs |
-| `tmp\` | Scratch files (swept at startup) |
-| `logs\app.log` | Rotating log (5 × 1 MB) for unexpected errors |
-| `settings.json` | UI theme and automatic-update switch |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / redo |
+| `Ctrl+S` | Save template |
+| `Ctrl+P` | Go to Print run |
+| `Ctrl+0` / `Ctrl+1` | Fit page / zoom to 100% |
+| `V` / `N` / `H` | Select / Add slot / Hand (pan) |
+| `Space` (hold) | Pan |
+| `+` / `−`, `F` | Zoom in/out, Fit page |
+| `R` / `D` / `Delete` | Rotate / duplicate / delete selection |
+| Arrow keys | Nudge selection (Shift = bigger steps) |
 
-It survives uninstall/upgrade, and the counter can be edited manually.
+Shortcuts pause while a dialog is open.
 
 ---
+
+## Updates
+
+Receipt Numberer updates itself. It checks the downloads page over the internet **when it starts and periodically while it stays open**, downloads a newer version if there is one, checks it against the published SHA-256 checksum, and installs it — no administrator password needed for the installer build.
+
+An update **never interrupts work**: it waits while a print run is printing or the editor holds unsaved changes, then installs as soon as that finishes (or at the next launch). You can also check by hand in **Settings → Updates**. To stay fully offline, simply do not connect the machine to the internet.
+
+---
+
+## Licence and sign-in
+
+Receipt Numberer needs a licence to print numbered runs. Open **Settings → Licence** and choose **Sign in with Google** — your browser opens (sign-in never happens inside the app window), and this PC is licensed for a **free 14-day trial**. One licence covers **one PC**: to move it, open Receipt Numberer on the other PC, choose **Use on this PC** in Settings, and sign in there (you can move at most once every 30 days).
+
+Between sign-ins the app works **fully offline** — your licence is checked locally and refreshed silently whenever the computer is online. Settings shows who is signed in and how many days are left, and warns you a few days before the licence runs out.
+
+When a licence expires, new numbering runs are paused until you refresh it, but nothing is deleted: your templates, history, exports and reprints of earlier runs stay available.
+
+---
+
+## Your data and backups
+
+Templates, counters, run history and uploaded PDFs live in `%APPDATA%\ReceiptNumberer\` on that computer and survive updates and reinstalls. Settings also has a **Download backup** button: one zip file with your database and every template PDF. Copy that zip somewhere safe (USB stick, another folder) — that is your backup.
 
 ## System requirements
 
 - Windows 10 or later
-- The **WebView2 runtime** (installed automatically by the installer; the portable build needs it present on the machine)
-- No internet connection required for normal use (only for optional automatic updates)
+- The installer includes the Microsoft Edge WebView2 runtime it needs. The portable copy needs WebView2 already present.
+- No internet needed for normal use — only for the first sign-in, occasional licence refreshes, and automatic updates.
 
 ---
 
 ## Troubleshooting
 
-| Problem | Solution |
-|---------|----------|
-| App won't start / "did not start within 15 seconds" | Check `%APPDATA%\ReceiptNumberer\logs\app.log` for details. Ensure WebView2 runtime is installed. |
-| Numbers look wrong on the printed sheet | Use the **Sheet scrubber** in Print Run to verify every sheet before printing. Check the numbering mode (Book stack, Consecutive, Shuffle or Random range). |
-| Printer not listed / print fails | The app uses SumatraPDF for exact-size printing. If missing, it falls back to the Windows print dialog (scaling may not be exact). Install SumatraPDF or check printer name in Settings. |
-| "Another instance is already running" | Only one copy of the app can run at a time. Check the system tray or Task Manager. |
-| PDF upload fails | Must be a valid PDF, ≤ 25 MB, at least 1 page. Only page 1 is used. |
-| Update check fails | The app checks anonymously. If offline, it retries on next launch. You can disable auto-updates in Settings. |
-
----
+| Problem | What to do |
+|---|---|
+| App won't start | Open Settings later via the data folder's `logs\app.log`, or reinstall with the Setup file (your data is kept). Make sure WebView2 is installed. |
+| Numbers look wrong | Use the sheet scrubber in Print run to check every sheet, and confirm the Numbering mode. |
+| Printer missing / wrong size | The app prints exact-size via SumatraPDF when present; if it is missing it falls back to the Windows print dialog (scaling may not be exact). Check the printer choice in Print run. |
+| "Already running" message | Only one copy runs at a time. Look for its window or check Task Manager. |
+| PDF won't load | It must be a valid PDF up to 25 MB with at least one page. Only page 1 is used. |
+| Update check fails | The app retries on its own. Check the internet connection, or use **Settings → Updates → Check now**. |
+| "Licence expired" / runs are paused | Open **Settings → Licence**: check your internet connection and choose **Refresh**, sign in again with **Sign in with Google**, or use **Buy**. Your templates, history, exports and reprints stay available meanwhile. |
 
 ## Frequently asked questions
 
-**Q: Can I use this on Linux or Mac?**  
-A: The packaged app is Windows-only (WebView2, PyInstaller, Inno Setup). The source code can run the backend + frontend in a browser on any platform for development.
+**Can I use my own fonts?** Yes — the Typography choices list the app's fonts and the fonts installed on your computer.
 
-**Q: Can I use my own fonts?**  
-A: Yes. The Template tab → Typography lists both the fonts bundled with the app and the fonts installed on this machine. System fonts are enumerated read-only from Windows, so you can pick any installed font and every machine prints identically as long as the font is available there. Bundled fonts always work on every machine.
+**How do I back up?** Use **Settings → Download backup**, or copy the whole `%APPDATA%\ReceiptNumberer\` folder.
 
-**Q: How do I back up my data?**  
-A: Copy the entire `%APPDATA%\ReceiptNumberer\` folder. The database and PDFs are all there.
+**What if the power goes out mid-print?** The run stays in *Needs review* on the next launch; confirm it if it printed, or void it. Its numbers are never handed out again.
 
-**Q: Can I share templates between computers?**  
-A: Export the template's PDF from the `pdfs\` folder and the database row, or recreate the slots on the other machine (slots are stored in the DB).
-
-**Q: What happens if the power goes out during printing?**  
-A: The run lifecycle is reserve → generate → print → confirm. If power fails before *confirm*, the run stays in *generated* or *sent* state. On next launch, the "Needs review" banner lets you confirm or void it. Numbers are never reused.
-
-**Q: How do I number two receipts per page (top/bottom)?**  
-A: Place two slots, set both to the same **book index** (they become one book), choose **Book stack** mode, and set **Book size** to the number of sheets per book.
+**Two receipts per page (top and bottom)?** Place two slots with the same book number, choose **Book stack**, and set the book size to the number of sheets per book — both positions print the same number.
 
 ---
 
-## Privacy & offline-first
+## Privacy
 
-- **No telemetry, no analytics, no network calls** during normal operation.
-- The only network request is the optional automatic update check (once per launch, 6-hour cooldown, anonymous, disableable with `RN_AUTO_UPDATE=0`).
-- All data stays on your machine.
+No telemetry and no advertising. Your templates and history never leave your computer. The only internet traffic is the automatic update check and, when you sign in or refresh, a short licence check that sends your signed-in email address and this PC's licence credential — never your receipts or history.
 
----
+## Licence
 
-## License
+Receipt Numberer is proprietary software — © Receipt Numberer Team, all rights reserved. The licence terms are shown by the installer and ship with the app. Third-party components used by the app (including SumatraPDF, run as a separate program for exact-size printing) keep their own licences; their texts are inside the app under **About**.
 
-MIT. See the **Third-party notices** link in the app (or `THIRD_PARTY_NOTICES.md`) for the bundled components, including SumatraPDF (GPLv3, launched as a separate process for exact-size printing).
-
----
-
-## Support
-
-- **Issues**: [GitHub Issues](https://github.com/Qaphael/receipt-numberer/issues)
-- **Releases**: [GitHub Releases](https://github.com/Qaphael/receipt-numberer/releases)
-
----
-
-Built for Ugandan computer centres to replace manual numbering machines. Designed for offline-first, rugged environments.
+Built for Ugandan computer centres to replace manual numbering machines.
