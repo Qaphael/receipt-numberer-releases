@@ -2,7 +2,7 @@
 
 **Numbered receipt books without a numbering machine — designed for computer centres.**
 
-[![Version](https://img.shields.io/badge/version-1.2.0-blue)](https://github.com/Qaphael/receipt-numberer-releases/releases/latest)
+[![Version](https://img.shields.io/badge/version-1.2.1-blue)](https://github.com/Qaphael/receipt-numberer-releases/releases/latest)
 [![Licence](https://img.shields.io/badge/licence-proprietary-lightgrey)](#licence)
 [![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)](#system-requirements)
 
@@ -14,8 +14,8 @@
 
 | File | What it is |
 |---|---|
-| `ReceiptNumberer-Setup-1.2.0.exe` | **Installer (recommended).** Installs just for your Windows account — no administrator password needed — and can update itself the same way. |
-| `ReceiptNumberer-1.2.0-portable.zip` | Portable copy. Unzip anywhere and run `ReceiptNumberer.exe`. No installation needed. |
+| `ReceiptNumberer-Setup-1.2.1.exe` | **Installer (recommended).** Installs just for your Windows account — no administrator password needed — and can update itself the same way. |
+| `ReceiptNumberer-1.2.1-portable.zip` | Portable copy. Unzip anywhere and run `ReceiptNumberer.exe`. No installation needed. |
 
 Install the **Setup** file, then launch **Receipt Numberer** from the Start Menu (or your desktop, if you ticked that option).
 
@@ -24,7 +24,7 @@ Install the **Setup** file, then launch **Receipt Numberer** from the Start Menu
 Every release publishes `SHA256SUMS.txt`. To check a downloaded installer:
 
 ```cmd
-certutil -hashfile ReceiptNumberer-Setup-1.2.0.exe SHA256
+certutil -hashfile ReceiptNumberer-Setup-1.2.1.exe SHA256
 ```
 
 Compare the result with the line for that file in `SHA256SUMS.txt` on the [releases page](https://github.com/Qaphael/receipt-numberer-releases/releases).
