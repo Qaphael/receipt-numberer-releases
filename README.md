@@ -10,18 +10,26 @@
 
 ## Download
 
-**[⬇ Download Receipt Numberer 1.1.0 for Windows](https://github.com/Qaphael/receipt-numberer-releases/releases/latest)**
+| Method | Command / Link | Notes |
+|--------|----------------|-------|
+| **Microsoft Store** | [`Receipt Numberer`](https://apps.microsoft.com/detail/9NTST7D3F3VR) | Clean install, no warnings, auto-updates |
+| **Windows Package Manager (winget)** | `winget install Qaphael.ReceiptNumberer` | Trusted source, no warnings (after PR merge) |
+| **GitHub Releases** | [Latest release](https://github.com/Qaphael/receipt-numberer-releases/releases/latest) | See verification below |
+
+### GitHub release files
 
 | File | What it is |
 |---|---|
-| `ReceiptNumberer-Setup-1.2.1.exe` | **Installer (recommended).** Installs just for your Windows account — no administrator password needed — and can update itself the same way. |
+| `ReceiptNumberer-Setup-1.2.1.exe` | **Installer (recommended).** Installs per-user — no admin password — and can update itself. |
 | `ReceiptNumberer-1.2.1-portable.zip` | Portable copy. Unzip anywhere and run `ReceiptNumberer.exe`. No installation needed. |
 
 Install the **Setup** file, then launch **Receipt Numberer** from the Start Menu (or your desktop, if you ticked that option).
 
-### Check a download
+### Verify a GitHub download
 
-Every release publishes `SHA256SUMS.txt`. To check a downloaded installer:
+> **Windows may show "Windows protected your PC".** Click **More info → Run anyway**. This is normal for new open-source apps without an EV certificate.
+
+Every release publishes `SHA256SUMS.txt`. To verify a downloaded installer:
 
 ```cmd
 certutil -hashfile ReceiptNumberer-Setup-1.2.1.exe SHA256
